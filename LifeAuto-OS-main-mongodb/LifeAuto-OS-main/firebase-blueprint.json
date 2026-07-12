@@ -1,0 +1,85 @@
+{
+  "entities": {
+    "Task": {
+      "title": "Task",
+      "description": "A productivity task representing a to-do item.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "priority": { "type": "string", "enum": ["low", "medium", "high"] },
+        "dueDate": { "type": "string", "format": "date-time" },
+        "category": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "title", "completed", "priority", "createdAt"]
+    },
+    "Note": {
+      "title": "Note",
+      "description": "A notebook item storing written content.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "summary": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "title", "content", "createdAt"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "A financial transaction for budgeting and expense tracking.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "description": { "type": "string" },
+        "amount": { "type": "number" },
+        "type": { "type": "string", "enum": ["income", "expense"] },
+        "category": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "description", "amount", "type", "category", "date", "createdAt"]
+    },
+    "AutomationRule": {
+      "title": "AutomationRule",
+      "description": "A simple rule-based workflow logic.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "triggerEvent": { "type": "string" },
+        "actionType": { "type": "string" },
+        "actionParams": { "type": "object" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "triggerEvent", "actionType", "isActive", "createdAt"]
+    }
+  },
+  "firestore": {
+    "tasks/{taskId}": {
+      "schema": "Task",
+      "description": "Tasks belonging to users"
+    },
+    "notes/{noteId}": {
+      "schema": "Note",
+      "description": "Notes belonging to users"
+    },
+    "expenses/{expenseId}": {
+      "schema": "Expense",
+      "description": "Expenses belonging to users"
+    },
+    "automationRules/{ruleId}": {
+      "schema": "AutomationRule",
+      "description": "Automation rules belonging to users"
+    }
+  }
+}

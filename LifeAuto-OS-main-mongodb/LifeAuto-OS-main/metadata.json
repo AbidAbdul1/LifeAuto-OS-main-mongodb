@@ -1,0 +1,10 @@
+{
+  "name": "AI Personal Assistant Dashboard",
+  "description": "An intelligent productivity platform that integrates email, calendar, tasks, notes, and expense tracking into one centralized dashboard powered by AI.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "lifeauto-os-workspace-root",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix ./LifeAuto-OS-main-mongodb/LifeAuto-OS-main run dev",
+    "build": "npm --prefix ./LifeAuto-OS-main-mongodb/LifeAuto-OS-main run build",
+    "lint": "npm --prefix ./LifeAuto-OS-main-mongodb/LifeAuto-OS-main run lint",
+    "start": "npm --prefix ./LifeAuto-OS-main-mongodb/LifeAuto-OS-main run start"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3"
+  }
+}
